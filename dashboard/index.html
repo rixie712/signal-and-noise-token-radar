@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal &amp; Noise — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="scope" aria-hidden="true"><span class="sweep"></span><i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i></div>
+    <div>
+      <h1>Signal <span>&amp;</span> Noise</h1>
+      <p class="tag">Token launch radar — every protocol that records no token yet, ranked by what its launch would be worth, with the steps to farm it.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="spotlight" id="spotlight" aria-label="Top signals"></section>
+
+<section class="panel model" id="modelPanel"></section>
+
+<section class="controls" aria-label="Filters">
+  <label class="search">Search<input id="q" type="search" placeholder="protocol, category, chain…"></label>
+  <label>Category<select id="cat"></select></label>
+  <label>Chain<select id="chain"></select></label>
+  <label>Verdict<select id="verdict">
+    <option value="">All verdicts</option><option>FARM</option><option>WAIT</option><option>SKIP</option>
+  </select></label>
+  <label class="check"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <label class="check"><input type="checkbox" id="growingOnly"> Growing 7d</label>
+  <label>Sort<select id="sort">
+    <option value="rank">Rank (implied value)</option>
+    <option value="tvl">TVL</option>
+    <option value="odds">Launch odds</option>
+    <option value="growth">7d growth</option>
+    <option value="age">Age, no token</option>
+  </select></label>
+  <div class="count" id="count"></div>
+</section>
+
+<main class="layout">
+  <section class="boardWrap">
+    <table class="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Age</th><th class="num">Launch odds</th>
+        <th class="num">Implied value</th><th>Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot" id="foot"></p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="panel live" id="livePanel"></section>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
